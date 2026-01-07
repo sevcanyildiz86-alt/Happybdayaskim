@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mutlu Yıllar İlkbey!</title>
+    <link href='https://fonts.googleapis.com/css?family=Signika' rel='stylesheet' type='text/css'>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+    
+    <style>
+        body { background-color: #fce4ec; font-family: 'Signika', sans-serif; overflow: hidden; text-align: center; margin: 0; }
+        .container { padding-top: 30px; position: relative; z-index: 10; }
+        .bulb-holder { height: 60px; display: flex; justify-content: center; gap: 10px; }
+        .bulb { width: 30px; height: 30px; border-radius: 50%; background: #ccc; transition: all 0.5s; }
+        .bulb-yellow-after { background: #fff176; box-shadow: 0 0 20px #fff176; }
+        .bulb-red-after { background: #ff5252; box-shadow: 0 0 20px #ff5252; }
+        .bulb-blue-after { background: #448aff; box-shadow: 0 0 20px #448aff; }
+        .bulb-green-after { background: #69f0ae; box-shadow: 0 0 20px #69f0ae; }
+        .bulb-pink-after { background: #ff4081; box-shadow: 0 0 20px #ff4081; }
+        .bulb-orange-after { background: #ffd180; box-shadow: 0 0 20px #ffd180; }
+        .bannar { width: 90%; max-width: 400px; display: none; margin: 20px auto; }
+        .cake { margin: 20px auto; width: 150px; display: none; }
+        .cake-img { width: 100%; border-radius: 20px; }
+        .message { margin-top: 20px; display: none; color: #d81b60; }
+        .balloon { position: absolute; width: 60px; height: 75px; border-radius: 50%; bottom: -100px; z-index: 5; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; color: white; animation: fly 8s infinite ease-in; }
+        @keyframes fly { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; } }
+        #start-btn { background-color: #d81b60; color: white; border: none; padding: 15px 30px; font-size: 20px; border-radius: 50px; margin-top: 100px; cursor: pointer; box-shadow: 0 4px 15px rgba(216, 27, 96, 0.4); }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" preload="auto">
+        <source src="until-i-found-you.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div class="bulb-holder">
+            <div class="bulb" id="bulb_yellow"></div>
+            <div class="bulb" id="bulb_red"></div>
+            <div class="bulb" id="bulb_blue"></div>
+            <div class="bulb" id="bulb_green"></div>
+            <div class="bulb" id="bulb_pink"></div>
+            <div class="bulb" id="bulb_orange"></div>
+        </div>
+
+        <button id="start-btn">❤️ İlkbey İçin Başlat ❤️</button>
+
+        <img src="https://raw.githubusercontent.com/Sapthesh/Birthday/master/banner.png" class="bannar" id="main-banner">
+
+        <div class="cake" id="main-cake">
+             <img src="https://cdn-icons-png.flaticon.com/512/3132/3132693.png" class="cake-img" alt="Pasta">
+        </div>
+
+        <div class="message" id="main-message">
+            <h1 style="font-size: 2.5rem;">Happy 25th Birthday İlkbey! 🎂</h1>
+            <p style="font-size: 1.5rem;">Seni çok seviyorum!</p>
+        </div>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            const colors = ['#f44336', '#e91e63', '#9c27b0', '#2196f3', '#4caf50', '#ffeb3b', '#ff9800'];
+            const name = "İLKBEY❤️";
+
+            function createBalloon(char, index) {
+                const balloon = $('<div class="balloon"></div>');
+                balloon.text(char);
+                balloon.css({
+                    'left': (5 + (index * 13)) + '%',
+                    'background-color': colors[index % colors.length],
+                    'animation-delay': (index * 0.3) + 's'
+                });
+                $('body').append(balloon);
+            }
+
+            $("#start-btn").click(function() {
+                $(this).fadeOut();
+                const audio = document.getElementById("bgMusic");
+                
+                // Müziği oynatmayı dene
+                audio.play().catch(function(error) {
+                    console.log("Müzik çalınamadı, dosya ismini kontrol et:", error);
+                });
+
+                // Işıkları yak
+                $(".bulb").each(function(i) {
+                    const id = $(this).attr('id');
+                    setTimeout(() => $(this).addClass(id + "-after"), i * 300);
+                });
+
+                // Sırayla diğerlerini aç
+                setTimeout(() => $("#main-banner").fadeIn(1500), 1500);
+                setTimeout(() => $("#main-cake").fadeIn(1500), 3500);
+                setTimeout(() => {
+                    $("#main-message").fadeIn(1500);
+                    name.split('').forEach((char, i) => createBalloon(char, i));
+                }, 5500);
+            });
+        });
+    </script>
+</body>
+</html>
